@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\MasterTransaction;
 use Illuminate\Http\Request;
+use App\Http\Requests\MasterTransactionRequest;
 
 class MasterTransactionController extends Controller
 {
@@ -22,15 +23,20 @@ class MasterTransactionController extends Controller
      */
     public function create()
     {
-        //
+        return view('master_transactions.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+   public function store(MasterTransactionRequest $request)
     {
-        //
+        MasterTransaction::create([
+            'name' => $request->name,
+            'status' => 1,
+        ]);
+
+        return redirect()->route('master.index');
     }
 
     /**
@@ -44,17 +50,28 @@ class MasterTransactionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(MasterTransaction $masterTransaction)
+    public function edit($id)
     {
-        //
+    $model = MasterTransaction::findOrFail($id);
+
+    return view('master_transactions.edit', compact('model'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, MasterTransaction $masterTransaction)
-    {
-        //
+   public function update(MasterTransactionRequest $request, $id)
+   {
+    $model = MasterTransaction::findOrFail($id);
+
+    $model->update([
+        'name'   => $request->name,
+        'status' => $request->status,
+    ]);
+
+    return redirect()
+        ->route('master.index')
+        ->with('success', 'Transaction updated successfully.');
     }
 
     /**
