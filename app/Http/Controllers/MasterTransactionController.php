@@ -2,19 +2,30 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MasterTransaction;
-use Illuminate\Http\Request;
 use App\Http\Requests\MasterTransactionRequest;
+use App\Models\MasterTransaction;
+use App\Search\MasterTransactionSearch;
+use Illuminate\Http\Request;
 
 class MasterTransactionController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-     public function index()
+    // public function index(Request $request)
+    // {
+    //     $data = (new MasterTransactionSearch($request))->apply()->get();
+
+    //     return view('master_transactions.index', compact('data'));
+    // }
+
+    public function index(Request $request)
     {
-        $data = MasterTransaction::all();
-        return view('master_transactions.index', compact('data'));
+    $searchModel = new MasterTransactionSearch();
+
+    $data = $searchModel->search($request);
+
+    return view('master_transactions.index', compact('data'));
     }
 
 
@@ -79,6 +90,11 @@ class MasterTransactionController extends Controller
      */
     public function destroy(MasterTransaction $masterTransaction)
     {
-        //
+        $masterTransaction->status=-1;
+        $masterTransaction->save();
+
+        return redirect()
+            ->route('master.index')
+            ->with('success', 'Transaction deleted successfully.');
     }
 }

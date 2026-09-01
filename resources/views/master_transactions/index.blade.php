@@ -27,6 +27,30 @@
           <a href="{{ route('master.create') }}" class="btn btn-primary float-end">Create New Transaction</a>  
           </div>
         </div>
+
+          <form action="{{ route('master.index') }}" method="GET" class="row g-3 mb-4">
+            <div class="col-md-4">
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                placeholder="Search by name"
+                value="{{ request('name') }}"
+              >
+            </div>
+            <div class="col-md-3">
+              <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="1" {{ request('status') === '1' ? 'selected' : '' }}>Active</option>
+                <option value="0" {{ request('status') === '0' ? 'selected' : '' }}>Inactive</option>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <button type="submit" class="btn btn-primary">Search</button>
+              <a href="{{ route('master.index') }}" class="btn btn-secondary">Reset</a>
+            </div>
+          </form>
+
           <table class="table table-striped">
             <thead>
               <tr>
@@ -53,8 +77,7 @@
                     class="btn btn-sm btn-primary">
                 <i class="bi bi-pencil-square"></i>
                 </a>
-</td>
-        </td>
+                </td>
                 </tr>
               @empty
                 <tr>
