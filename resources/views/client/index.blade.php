@@ -96,25 +96,25 @@
 
                     <!-- Client Table -->
                     <div class="table-responsive border rounded-3 overflow-hidden mt-3"
-     style="border: 1px solid #e3e3e3 !important;">
+                     style="border: 1px solid #e3e3e3 !important;">
 
                         <table class="table align-middle mb-0">
 
                             <thead>
                                 <tr>
-                                    <th style="width: 8%; background-color: #FFAA00; color: #000000;">
+                                    <th style="width: 8%; background-color: #A2D2FF; color: #000000;">
                                         #
                                     </th>
 
-                                    <th style="background-color: #FFAA00; color: #000000;">
+                                    <th style="background-color: #A2D2FF; color: #000000;">
                                         Name
                                     </th>
 
-                                    <th style="width: 12%; background-color: #FFAA00; color: #000000;">
+                                    <th style="width: 12%; background-color: #A2D2FF; color: #000000;">
                                         Status
                                     </th>
 
-                                    <th style="width: 10%; background-color: #FFAA00; color: #000000;">
+                                    <th style="width: 10%; background-color: #A2D2FF; color: #000000;">
                                         Action
                                     </th>
                                 </tr>
@@ -146,7 +146,7 @@
                                         <td>
                                             <a href="{{ route('client.edit', $item->id) }}"
                                                class="btn btn-sm"
-                                               style="color: #FFAA00; border: 1px solid #FFAA00; background-color: transparent;">
+                                               style="color: #21A1FC; border: 1px solid #21A1FC; background-color: transparent;">
                                                 <i class="bi bi-pencil-square"></i>
                                             </a>
                                         </td>

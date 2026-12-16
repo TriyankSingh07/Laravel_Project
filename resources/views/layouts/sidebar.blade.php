@@ -24,6 +24,11 @@
              <i class="bi bi-circle"></i>
              <span>Client</span>
          </a>
+
+          <a href="{{ route('team.index') }}">
+             <i class="bi bi-circle"></i>
+             <span>Team</span>
+         </a>
 </li>
         </ul>
       </li><!-- End Components Nav -->

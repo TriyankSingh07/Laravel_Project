@@ -12,18 +12,14 @@ class ClientController extends Controller
     /**
      * Display a listing of the resource.
      */
-    // public function index()
-    // { 
-    //     $data=Client::all();
-    //     return view('client.index', compact('data'));
-    // }
 
-public function index(Request $request, ClientSearch $clientSearch)
-{
-    $data = $clientSearch->search($request);
 
-    return view('client.index', compact('data'));
-}
+    public function index(Request $request, ClientSearch $clientSearch)
+    {
+        $data = $clientSearch->search($request);
+    
+        return view('client.index', compact('data'));
+    }
     
     /**
      * Show the form for creating a new resource.
