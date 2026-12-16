@@ -58,7 +58,7 @@
                                 <div class="col-md-5">
                                     <button type="submit"
                                             class="btn btn-primary"
-                                            style="background-color: #ffffff; color: #FFAA00; border-color: #FFAA00;">
+                                            style="background-color: #ffffff; color: #21A1FC; border-color: #21A1FC;">
                                         <i class="bi bi-search"></i> Search
                                     </button>
 
@@ -75,7 +75,7 @@
                         <div class="col-lg-4 text-end mt-2">
                             <a href="{{ route('client.create') }}"
                                class="btn btn-primary"
-                               style="background-color: #FFAA00; color: #ffffff; border-color: #FFAA00;">
+                               style="background-color: #21A1FC; color: #ffffff; border-color: #21A1FC;">
                                 <i class="bi bi-plus-lg"></i> Create
                             </a>
                         </div>

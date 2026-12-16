@@ -19,6 +19,6 @@ class ClientSearch
             $query->where('status', $request->status);
         }
 
-        return $query->paginate(10)->withQueryString();
+        return $query->orderBy('id')->paginate(10)->withQueryString();
     }
 }

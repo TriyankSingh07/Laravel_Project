@@ -28,7 +28,7 @@
           </div>
         </div>
 
-          <form action="{{ route('client.index') }}" method="GET" class="row g-3 mb-4">
+          <form action="{{ route('master.index') }}" method="GET" class="row g-3 mb-4">
             <div class="col-md-4">
               <input
                 type="text"
@@ -86,6 +86,10 @@
               @endforelse
             </tbody>
           </table>
+
+          <div class="mt-3">
+            {{ $data->onEachSide(1)->links('pagination::bootstrap-5') }}
+          </div>
         </div>
       </div>
     </div>

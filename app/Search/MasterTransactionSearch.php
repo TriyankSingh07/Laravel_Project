@@ -42,6 +42,6 @@ class MasterTransactionSearch
             $query->where('status', $request->status);
         }
 
-        return $query->paginate(10);
+        return $query->orderBy('id')->paginate(10)->withQueryString();
     }
 }

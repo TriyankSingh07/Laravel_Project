@@ -102,7 +102,8 @@
                                 Cancel
                             </a>
 
-                            <button type="submit" class="btn btn-primary">
+                            <button type="submit" class="btn btn-primary"
+                               style="background-color: #21A1FC; color: #ffffff; border-color: #21A1FC;">
                                 Update
                             </button>
                         </div>
