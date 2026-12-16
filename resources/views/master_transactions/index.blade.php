@@ -24,11 +24,11 @@
             <h5 class="card-title">Transactions</h5>
           </div>
           <div class="col-lg-6 text-end mt-3">
-          <a href="{{ route('master.create') }}" class="btn btn-primary float-end">Create New Transaction</a>  
+          <a href="{{ route('client.create') }}" class="btn btn-primary float-end">Create New Client</a>  
           </div>
         </div>
 
-          <form action="{{ route('master.index') }}" method="GET" class="row g-3 mb-4">
+          <form action="{{ route('client.index') }}" method="GET" class="row g-3 mb-4">
             <div class="col-md-4">
               <input
                 type="text"
@@ -54,7 +54,7 @@
           <table class="table table-striped">
             <thead>
               <tr>
-                <th>ID</th>
+                <th>#</th>
                 <th>Name</th>
                 <th>Status</th>
                  <th>Action</th>

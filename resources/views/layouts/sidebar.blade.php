@@ -16,10 +16,14 @@
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
          <li>
-    <a href="{{ route('master.index') }}">
-        <i class="bi bi-circle"></i>
-        <span>Master Transactions</span>
-    </a>
+         <a href="{{ route('master.index') }}">
+             <i class="bi bi-circle"></i>
+             <span>Master Transactions</span>
+         </a>
+          <a href="{{ route('client.index') }}">
+             <i class="bi bi-circle"></i>
+             <span>Client</span>
+         </a>
 </li>
         </ul>
       </li><!-- End Components Nav -->
