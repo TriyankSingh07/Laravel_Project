@@ -82,17 +82,8 @@
 
                     </div>
 
-                    <!-- Success Message -->
-                    @if(session('success'))
-                        <div class="alert alert-success alert-dismissible fade show">
-                            {{ session('success') }}
-
-                            <button type="button"
-                                    class="btn-close"
-                                    data-bs-dismiss="alert">
-                            </button>
-                        </div>
-                    @endif
+                    <!-- Flash Message -->
+                    @include('layouts.partials.flash')
 
                     <!-- Technology Table -->
                     <div class="table-responsive border rounded-3 overflow-hidden mt-3"

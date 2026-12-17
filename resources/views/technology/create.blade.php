@@ -27,6 +27,9 @@
             <div class="card">
                 <div class="card-body">
 
+                    <!-- Flash Message -->
+                    @include('layouts.partials.flash')
+
                     <form action="{{ route('technology.store') }}" method="POST">
                         @csrf
 

@@ -35,12 +35,13 @@ class TechnologyController extends Controller
      */
     public function store(TechnologyRequest $request)
     {
-         Technology::create([
-            'name' => $request->name,
-            'status' => 1,
-        ]);
+        $technology=new Technology();
+        $technology->name = $request->name;
+        $technology->status = 1;
+        $technology->save();
 
-        return redirect()->route('technology.index');
+        return redirect()->route('technology.index')
+            ->with('success', 'Technology created successfully.');
     }
 
     /**
@@ -67,10 +68,9 @@ class TechnologyController extends Controller
     {
         $technology = Technology::findOrFail($id);
 
-        $technology->update([
-        'name'   => $request->name,
-        'status' => $request->status,
-    ]);
+        $technology->name=$request->name;
+        $technology->status=$request->status;
+        $technology->save();
 
     return redirect()->route('technology.index')
         ->with('success', 'Technology updated successfully.');
