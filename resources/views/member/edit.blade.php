@@ -111,6 +111,29 @@
                                 @enderror
                             </div>
 
+                            {{-- Status --}}
+                            <div class="col-md-4 mt-2">
+                                <label class="form-label">STATUS</label>
+
+                                <select name="status"
+                                    class="form-select @error('status') is-invalid @enderror">
+
+                                    <option value="">Select Status</option>
+                                    <option value="1"
+                                        {{ old('status', $data->status) == '1' ? 'selected' : '' }}>
+                                        Active
+                                    </option>
+                                    <option value="0"
+                                        {{ old('status', $data->status) == '0' ? 'selected' : '' }}>
+                                        Inactive
+                                    </option>
+
+                                </select>
+
+                                @error('status')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+
                         </div>
 
                         <div class="mt-3">

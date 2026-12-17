@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\MemberRequest;
 use App\Models\Member;
 use App\Models\Team;
+use App\Search\MemberSearch;
 use Illuminate\Http\Request;
 
 class MemberController extends Controller
@@ -12,9 +13,10 @@ class MemberController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request, MemberSearch $memberSearch)
     {
-        $data = Member::with('team')->get();
+        $data = $memberSearch->search($request);
+
         return view('member.index', compact('data'));
     }
 
@@ -73,6 +75,7 @@ class MemberController extends Controller
         $member->email = $request->email;
         $member->designation = $request->designation;
         $member->phone = $request->phone;
+        $member->status = $request->status;
         $member->save();
         return redirect()->route('member.index')->with('success', 'Member updated successfully.');
     }

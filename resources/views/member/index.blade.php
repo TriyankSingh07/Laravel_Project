@@ -24,8 +24,65 @@
             <div class="card">
                 <div class="card-body">
 
+                 <div class="row align-items-center mt-3 mb-3">
+
+                        <!-- Search Form -->
+                        <div class="col-lg-8">
+                            <form action="{{ route('member.index') }}"
+                                  method="GET"
+                                  class="row g-3">
+
+                                <div class="col-md-4">
+                                    <input type="text"
+                                           name="name"
+                                           class="form-control"
+                                           placeholder="Search by name"
+                                           value="{{ request('name') }}">
+                                </div>
+
+                                <div class="col-md-3">
+                                    <select name="status" class="form-select">
+                                        <option value="">All Status</option>
+                                        <option value="1"
+                                            {{ request('status') === '1' ? 'selected' : '' }}>
+                                            Active
+                                        </option>
+                                        <option value="0"
+                                            {{ request('status') === '0' ? 'selected' : '' }}>
+                                            Inactive
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <button type="submit"
+                                            class="btn btn-primary"
+                                            style="background-color: #ffffff; color: #21A1FC; border-color: #21A1FC;">
+                                        <i class="bi bi-search"></i> Search
+                                    </button>
+
+                                    <a href="{{ route('member.index') }}"
+                                       class="btn btn-secondary">
+                                        <i class="bi bi-arrow-counterclockwise"></i> Reset
+                                    </a>
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <!-- Create Button -->
+                        <div class="col-lg-4 text-end mt-2">
+                            <a href="{{ route('member.create') }}"
+                               class="btn btn-primary"
+                               style="background-color: #21A1FC; color: #ffffff; border-color: #21A1FC;">
+                                <i class="bi bi-plus-lg"></i> Create
+                            </a>
+                        </div>
+
+                    </div>
+
                     <!-- Create Button -->
-                    <div class="row align-items-center mt-3 mb-3">
+                    {{-- <div class="row align-items-center mt-3 mb-3">
                         <div class="col-lg-12 text-end">
                             <a href="{{ route('member.create') }}"
                                class="btn btn-primary"
@@ -33,7 +90,7 @@
                                 <i class="bi bi-plus-lg"></i> Create
                             </a>
                         </div>
-                    </div>
+                    </div> --}}
 
                     <!-- Success Message -->
                     @if(session('success'))
@@ -140,9 +197,9 @@
                     </div>
 
                     <!-- Pagination -->
-                    {{-- <div class="d-flex justify-content-end mt-3">
+                    <div class="d-flex justify-content-end mt-3">
                         {{ $data->onEachSide(1)->links('pagination::bootstrap-5') }}
-                    </div> --}}
+                    </div>
 
                 </div>
             </div>
