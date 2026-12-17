@@ -17,4 +17,9 @@ class Member extends Model
         'created_by',
         'updated_by',
     ];
+
+    public function team()
+    {
+        return $this->belongsTo(Team::class, 'team_id');
+    }
 }
