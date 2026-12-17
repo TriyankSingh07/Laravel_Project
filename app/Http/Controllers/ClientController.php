@@ -34,12 +34,12 @@ class ClientController extends Controller
      */
     public function store(ClientRequest $request)
     {
-        Client::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'status' => 1,
-        ]);
+        $client= new Client();
+        $client->name = $request->name;
+        $client->email = $request->email;
+        $client->phone = $request->phone;
+        $client->status = 1;
+        $client->save();
 
         return redirect()->route('client.index');
     }
@@ -68,16 +68,15 @@ class ClientController extends Controller
     {
     $client = Client::findOrFail($id);
 
-    $client->update([
-        'name'   => $request->name,
-        'email'  => $request->email,
-        'phone'  => $request->phone,
-        'status' => $request->status,
-    ]);
+    $client->name = $request->name;
+    $client->email = $request->email;
+    $client->phone = $request->phone;
+    $client->status = $request->status;
+    $client->save();
 
     return redirect()->route('client.index')
         ->with('success', 'Client updated successfully.');
-}
+    }
 
     /**
      * Remove the specified resource from storage.

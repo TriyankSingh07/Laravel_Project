@@ -14,5 +14,7 @@ class Team extends Model
         'updated_by',
         'status'
     ];
+
+
 }
 

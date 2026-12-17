@@ -146,7 +146,7 @@
                                         <td>
                                             <a href="{{ route('team.edit', $item->id) }}"
                                                class="btn btn-sm"
-                                               style="color: #FFAA00; border: 1px solid #FFAA00; background-color: transparent;">
+                                               style="color: #21A1FC; border: 1px solid #21A1FC; background-color: transparent;">
                                                 <i class="bi bi-pencil-square"></i>
                                             </a>
                                         </td>
