@@ -33,6 +33,10 @@
              <i class="bi bi-circle"></i>
              <span>Member</span>
          </a>
+          <a href="{{ route('technology.index') }}">
+             <i class="bi bi-circle"></i>
+             <span>Technology</span>
+         </a>
 </li>
         </ul>
       </li><!-- End Components Nav -->

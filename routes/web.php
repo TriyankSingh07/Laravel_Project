@@ -5,6 +5,7 @@ use App\Http\Controllers\MasterTransactionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TechnologyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -34,3 +35,9 @@ Route::get('member/create', [MemberController::class, 'create'])->name('member.c
 Route::post('member/store', [MemberController::class, 'store'])->name('member.store');
 Route::get('member/edit/{id}', [MemberController::class, 'edit'])->name('member.edit');
 Route::put('member/update/{id}', [MemberController::class, 'update'])->name('member.update');
+
+Route::get('technology', [TechnologyController::class, 'index'])->name('technology.index');
+Route::get('technology/create', [TechnologyController::class, 'create'])->name('technology.create');
+Route::post('technology/store', [TechnologyController::class, 'store'])->name('technology.store');
+Route::get('technology/edit/{id}', [TechnologyController::class, 'edit'])->name('technology.edit');
+Route::put('technology/update/{id}', [TechnologyController::class, 'update'])->name('technology.update');
