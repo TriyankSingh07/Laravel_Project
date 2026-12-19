@@ -4,8 +4,10 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\MasterTransactionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TechnologyController;
+use App\Http\Helper\CommonHelper;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -41,3 +43,19 @@ Route::get('technology/create', [TechnologyController::class, 'create'])->name('
 Route::post('technology/store', [TechnologyController::class, 'store'])->name('technology.store');
 Route::get('technology/edit/{id}', [TechnologyController::class, 'edit'])->name('technology.edit');
 Route::put('technology/update/{id}', [TechnologyController::class, 'update'])->name('technology.update');
+
+Route::get('project', [ProjectController::class, 'index'])->name('project.index');
+Route::get('project/create', [ProjectController::class, 'create'])->name('project.create');
+Route::post('project/store', [ProjectController::class, 'store'])->name('project.store');
+Route::get('project/edit/{id}', [ProjectController::class, 'edit'])->name('project.edit');
+Route::put('project/update/{id}', [ProjectController::class, 'update'])->name('project.update');
+
+// Serve uploaded files from DATA_PATH (e.g. C:/myprojectData): /data/project/5/logo.jpg
+Route::get('data/{path}', function (string $path) {
+    $base = realpath(CommonHelper::basePath());
+    $file = realpath($base . DIRECTORY_SEPARATOR . $path);
+
+    abort_unless($base && $file && str_starts_with($file, $base . DIRECTORY_SEPARATOR) && is_file($file), 404);
+
+    return response()->file($file);
+})->where('path', '.*')->name('data.file');

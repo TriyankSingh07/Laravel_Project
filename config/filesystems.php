@@ -16,6 +16,16 @@ return [
     'default' => env('FILESYSTEM_DISK', 'local'),
 
     /*
+    | Base folder (outside the project) where uploaded files are saved,
+    | and the base URL they are served from (see the /data route in web.php).
+    */
+
+    'data_path' => env('DATA_PATH', 'C:/myprojectData'),
+
+    // Leave DATA_URL empty to use the current site address + /data
+    'data_url' => env('DATA_URL'),
+
+    /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
