@@ -16,9 +16,9 @@
         </a>
         <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
          <li>
-         <a href="{{ route('master.index') }}">
+         <a href="{{ route('transaction.index') }}">
              <i class="bi bi-circle"></i>
-             <span>Master Transactions</span>
+             <span>Transaction</span>
          </a>
           <a href="{{ route('client.index') }}">
              <i class="bi bi-circle"></i>

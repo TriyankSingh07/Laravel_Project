@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Helper\CommonHelper;
 use App\Http\Requests\ProjectRequest;
 use App\Models\Client;
-use App\Models\MasterTransaction;
+use App\Models\Transaction;
 use App\Models\Project;
 use App\Models\Team;
 use App\Models\Technology;
@@ -20,7 +20,7 @@ class ProjectController extends Controller
     public function index(Request $request, ProjectSearch $projectSearch)
     {
         $data = $projectSearch->search($request);
-        $categories = MasterTransaction::where('status', 1)->get();
+        $categories = Transaction::where('status', 1)->get();
         $teams = Team::where('status', 1)->get();
 
         return view('backend.project.index', compact('data', 'categories', 'teams'));
@@ -31,7 +31,7 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        $categories = MasterTransaction::where('status', 1)->get();
+        $categories = Transaction::where('status', 1)->get();
         $clients = Client::where('status', 1)->get();
         $technologies = Technology::where('status', 1)->get();
         $teams = Team::where('status', 1)->get();
@@ -82,7 +82,7 @@ class ProjectController extends Controller
     public function edit(string $id)
     {
         $data = Project::findOrFail($id);
-        $categories = MasterTransaction::all();
+        $categories = Transaction::all();
         $clients = Client::all();
         $technologies = Technology::all();
         $teams = Team::all();

@@ -24,7 +24,7 @@ class ProjectRequest extends FormRequest
     {
         $rules = [
             'name'          => 'required|string|max:255',
-            'category_id'   => 'required|exists:master_transactions,id',
+            'category_id'   => 'required|exists:transaction,id',
             'client_id'     => 'required|exists:client,id',
             'start_date'    => 'required|date',
             'end_date'      => 'required|date|after_or_equal:start_date',

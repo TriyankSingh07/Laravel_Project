@@ -32,7 +32,7 @@ class Project extends Model
 
     public function category()
     {
-        return $this->belongsTo(MasterTransaction::class, 'category_id');
+        return $this->belongsTo(Transaction::class, 'category_id');
     }
 
     public function client()

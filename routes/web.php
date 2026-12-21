@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
-use App\Http\Controllers\MasterTransactionController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProjectController;
@@ -14,11 +14,11 @@ Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::view('/blank', 'pages.blank')->name('blank');
 
-Route::get('/master', [MasterTransactionController::class, 'index'])->name('master.index');
-Route::get('/master/create', [MasterTransactionController::class, 'create'])->name('master.create');
-Route::post('/master/store', [MasterTransactionController::class, 'store'])->name('master.store');
-Route::get('/master/edit/{id}', [MasterTransactionController::class, 'edit'])->name('master.edit');
-Route::put('/master/update/{id}', [MasterTransactionController::class, 'update'])->name('master.update');
+Route::get('transaction', [TransactionController::class, 'index'])->name('transaction.index');
+Route::get('transaction/create', [TransactionController::class, 'create'])->name('transaction.create');
+Route::post('transaction/store', [TransactionController::class, 'store'])->name('transaction.store');
+Route::get('transaction/edit/{id}', [TransactionController::class, 'edit'])->name('transaction.edit');
+Route::put('transaction/update/{id}', [TransactionController::class, 'update'])->name('transaction.update');
 
 Route::get('client', [ClientController::class, 'index'])->name('client.index');
 Route::get('client/create', [ClientController::class, 'create'])->name('client.create');
