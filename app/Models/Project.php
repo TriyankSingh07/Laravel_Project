@@ -59,6 +59,13 @@ class Project extends Model
         return $this->belongsTo(Team::class, 'team_id');
     }
 
+    public function teams()
+    {
+        // Removed teams have status -1
+        return $this->belongsToMany(Team::class, 'project_team', 'project_id', 'team_id')
+            ->where('project_team.status', 1);
+    }
+
     public function members()
     {
         return $this->hasMany(Member::class, 'team_id', 'team_id');
@@ -66,25 +73,43 @@ class Project extends Model
 
     public function saveProjectTechnology($projectId, $technologyIds)
     {
-    // Pehle sabhi old technologies inactive
-    ProjectTechnology::where('project_id', $projectId)->update(['status' => -1]);
+        ProjectTechnology::where('project_id', $projectId)->update(['status' => -1]);
 
-    // Selected technologies check karo
-    foreach ($technologyIds as $technologyId) {
+        foreach ($technologyIds as $technologyId) {
 
-        $projectTechnology = ProjectTechnology::where('project_id', $projectId)
-            ->where('technology_id', $technologyId)
-            ->first();
+            $projectTechnology = ProjectTechnology::where('project_id', $projectId)
+                ->where('technology_id', $technologyId)
+                ->first();
 
-        if (!$projectTechnology) {
-            $projectTechnology = new ProjectTechnology();
-            $projectTechnology->project_id = $projectId;
-            $projectTechnology->technology_id = $technologyId;
+            if (!$projectTechnology) {
+                $projectTechnology = new ProjectTechnology();
+                $projectTechnology->project_id = $projectId;
+                $projectTechnology->technology_id = $technologyId;
+            }
+
+            $projectTechnology->status = 1;
+            $projectTechnology->save();
         }
-
-        $projectTechnology->status = 1;
-        $projectTechnology->save();
     }
-}
 
+    public function saveProjectTeam($projectId, $teamIds)
+    {
+        ProjectTeam::where('project_id', $projectId)->update(['status' => -1]);
+
+        foreach ($teamIds as $teamId) {
+
+            $projectTeam = ProjectTeam::where('project_id', $projectId)
+                ->where('team_id', $teamId)
+                ->first();
+
+            if (!$projectTeam) {
+                $projectTeam = new ProjectTeam();
+                $projectTeam->project_id = $projectId;
+                $projectTeam->team_id = $teamId;
+            }
+
+            $projectTeam->status = 1;
+            $projectTeam->save();
+        }
+    }
 }

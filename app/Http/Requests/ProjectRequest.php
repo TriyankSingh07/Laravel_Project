@@ -31,7 +31,8 @@ class ProjectRequest extends FormRequest
             'budget'        => 'required|numeric|min:0',
             'technology_ids'   => 'required|array|min:1',
             'technology_ids.*' => 'required|integer|distinct|exists:technology,id',
-            'team_id'       => 'required|exists:team,id',
+            'team_ids'      => 'required|array|min:1',
+            'team_ids.*'    => 'required|integer|distinct|exists:team,id',
             'logo'          => 'nullable|mimes:jpg,jpeg,png,svg,webp|max:2048',
             'overview'      => 'nullable|string',
         ];

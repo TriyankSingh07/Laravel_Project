@@ -123,18 +123,7 @@
                             {{-- Team --}}
                             <div class="col-md-3 mt-3">
                                 <label class="form-label">TEAM</label>
-                                <select name="team_id" class="form-select @error('team_id') is-invalid @enderror">
-                                    <option value="">Select</option>
-                                    @foreach($teams as $team)
-                                        <option value="{{ $team->id }}"
-                                            {{ old('team_id', $data->team_id) == $team->id ? 'selected' : '' }}>
-                                            {{ $team->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('team_id')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                <x-checkbox-dropdown name="team_ids" :options="$teams" :selected="$selectedTeams" />
                             </div>
 
                             {{-- Logo --}}

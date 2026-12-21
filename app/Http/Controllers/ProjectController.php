@@ -52,7 +52,7 @@ class ProjectController extends Controller
         $project->end_date = $request->end_date;
         $project->budget = $request->budget;
         $project->technology_id = $request->technology_ids[0];
-        $project->team_id = $request->team_id;
+        $project->team_id = $request->team_ids[0];
         $project->overview = $request->overview;
         $project->status = 1;
 
@@ -64,6 +64,7 @@ class ProjectController extends Controller
         $project->logo = CommonHelper::fileUpload($request->file('logo'), 'project', $project->id);
         $project->save();
         $project->saveProjectTechnology($project->id, $request->technology_ids);
+        $project->saveProjectTeam($project->id, $request->team_ids);
 
         return redirect()->route('project.index')->with('success', 'Project created successfully.');
     }
@@ -88,8 +89,10 @@ class ProjectController extends Controller
         $teams = Team::all();
         // Older projects only have technology_id, no project_technology rows
         $selectedTechnologies = $data->technologies()->pluck('technology.id')->all() ?: array_filter([$data->technology_id]);
+        // Older projects only have team_id, no project_team rows
+        $selectedTeams = $data->teams()->pluck('team.id')->all() ?: array_filter([$data->team_id]);
 
-        return view('backend.project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies'));
+        return view('backend.project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies', 'selectedTeams'));
     }
 
     /**
@@ -105,7 +108,7 @@ class ProjectController extends Controller
         $project->end_date = $request->end_date;
         $project->budget = $request->budget;
         $project->technology_id = $request->technology_ids[0];
-        $project->team_id = $request->team_id;
+        $project->team_id = $request->team_ids[0];
         $project->overview = $request->overview;
         $project->status = $request->status;
         $project->logo = CommonHelper::fileUpload(
@@ -117,6 +120,7 @@ class ProjectController extends Controller
 
         $project->save();
         $project->saveProjectTechnology($project->id, $request->technology_ids);
+        $project->saveProjectTeam($project->id, $request->team_ids);
 
         return redirect()->route('project.index')->with('success', 'Project updated successfully.');
     }

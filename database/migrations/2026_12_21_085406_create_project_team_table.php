@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('project_team', function (Blueprint $table) {
             $table->id();
+            $table->Integer('project_id')->nullable();
+            $table->Integer('team_id')->nullable();
+            $table->Integer('status')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }
