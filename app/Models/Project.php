@@ -45,6 +45,15 @@ class Project extends Model
         return $this->belongsTo(Technology::class, 'technology_id');
     }
 
+    public function technologies()
+    {
+        // Removed technologies have status -1; rows saved before status was set have null
+        return $this->belongsToMany(Technology::class, 'project_technology', 'project_id', 'technology_id')
+            ->where(function ($query) {
+                $query->where('project_technology.status', 1)->orWhereNull('project_technology.status');
+            });
+    }
+
     public function team()
     {
         return $this->belongsTo(Team::class, 'team_id');
@@ -54,4 +63,28 @@ class Project extends Model
     {
         return $this->hasMany(Member::class, 'team_id', 'team_id');
     }
+
+    public function saveProjectTechnology($projectId, $technologyIds)
+    {
+    // Pehle sabhi old technologies inactive
+    ProjectTechnology::where('project_id', $projectId)->update(['status' => -1]);
+
+    // Selected technologies check karo
+    foreach ($technologyIds as $technologyId) {
+
+        $projectTechnology = ProjectTechnology::where('project_id', $projectId)
+            ->where('technology_id', $technologyId)
+            ->first();
+
+        if (!$projectTechnology) {
+            $projectTechnology = new ProjectTechnology();
+            $projectTechnology->project_id = $projectId;
+            $projectTechnology->technology_id = $technologyId;
+        }
+
+        $projectTechnology->status = 1;
+        $projectTechnology->save();
+    }
+}
+
 }

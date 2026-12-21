@@ -113,21 +113,10 @@
                                 @enderror
                             </div>
 
-                            {{-- Technology --}}
+                            {{-- Technology CheckBox--}}
                             <div class="col-md-3 mt-3">
                                 <label class="form-label">TECHNOLOGY</label>
-                                <select name="technology_id" class="form-select @error('technology_id') is-invalid @enderror">
-                                    <option value="">Select</option>
-                                    @foreach($technologies as $technology)
-                                        <option value="{{ $technology->id }}"
-                                            {{ old('technology_id') == $technology->id ? 'selected' : '' }}>
-                                            {{ $technology->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                                @error('technology_id')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                                <x-checkbox-dropdown name="technology_ids" :options="$technologies" />
                             </div>
 
                             {{-- Team --}}

@@ -51,7 +51,7 @@ class ProjectController extends Controller
         $project->start_date = $request->start_date;
         $project->end_date = $request->end_date;
         $project->budget = $request->budget;
-        $project->technology_id = $request->technology_id;
+        $project->technology_id = $request->technology_ids[0];
         $project->team_id = $request->team_id;
         $project->overview = $request->overview;
         $project->status = 1;
@@ -63,6 +63,7 @@ class ProjectController extends Controller
         // Logo saved at C:/myprojectData/project/{id}/ (needs id, so after first save)
         $project->logo = CommonHelper::fileUpload($request->file('logo'), 'project', $project->id);
         $project->save();
+        $project->saveProjectTechnology($project->id, $request->technology_ids);
 
         return redirect()->route('project.index')->with('success', 'Project created successfully.');
     }
@@ -85,8 +86,10 @@ class ProjectController extends Controller
         $clients = Client::all();
         $technologies = Technology::all();
         $teams = Team::all();
+        // Older projects only have technology_id, no project_technology rows
+        $selectedTechnologies = $data->technologies()->pluck('technology.id')->all() ?: array_filter([$data->technology_id]);
 
-        return view('project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams'));
+        return view('project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies'));
     }
 
     /**
@@ -101,7 +104,7 @@ class ProjectController extends Controller
         $project->start_date = $request->start_date;
         $project->end_date = $request->end_date;
         $project->budget = $request->budget;
-        $project->technology_id = $request->technology_id;
+        $project->technology_id = $request->technology_ids[0];
         $project->team_id = $request->team_id;
         $project->overview = $request->overview;
         $project->status = $request->status;
@@ -113,6 +116,7 @@ class ProjectController extends Controller
         );
 
         $project->save();
+        $project->saveProjectTechnology($project->id, $request->technology_ids);
 
         return redirect()->route('project.index')->with('success', 'Project updated successfully.');
     }
