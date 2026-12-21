@@ -18,7 +18,7 @@ class ClientController extends Controller
     {
         $data = $clientSearch->search($request);
     
-        return view('client.index', compact('data'));
+        return view('backend.client.index', compact('data'));
     }
     
     /**
@@ -26,7 +26,7 @@ class ClientController extends Controller
      */
     public function create()
     {
-        return view('client.create');
+        return view('backend.client.create');
     }
 
     /**
@@ -58,7 +58,7 @@ class ClientController extends Controller
     public function edit(string $id)
     {
         $client = Client::findOrFail($id);
-        return view('client.edit', compact('client'));
+        return view('backend.client.edit', compact('client'));
     }
 
     /**

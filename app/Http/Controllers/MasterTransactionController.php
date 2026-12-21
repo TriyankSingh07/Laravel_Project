@@ -16,7 +16,7 @@ class MasterTransactionController extends Controller
     // {
     //     $data = (new MasterTransactionSearch($request))->apply()->get();
 
-    //     return view('master_transactions.index', compact('data'));
+    //     return view('backend.master_transactions.index', compact('data'));
     // }
 
     public function index(Request $request)
@@ -25,7 +25,7 @@ class MasterTransactionController extends Controller
 
     $data = $searchModel->search($request);
 
-    return view('master_transactions.index', compact('data'));
+    return view('backend.master_transactions.index', compact('data'));
     }
 
 
@@ -34,7 +34,7 @@ class MasterTransactionController extends Controller
      */
     public function create()
     {
-        return view('master_transactions.create');
+        return view('backend.master_transactions.create');
     }
 
     /**
@@ -65,7 +65,7 @@ class MasterTransactionController extends Controller
     {
     $model = MasterTransaction::findOrFail($id);
 
-    return view('master_transactions.edit', compact('model'));
+    return view('backend.master_transactions.edit', compact('model'));
     }
 
     /**

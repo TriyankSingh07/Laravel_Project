@@ -23,7 +23,7 @@ class ProjectController extends Controller
         $categories = MasterTransaction::where('status', 1)->get();
         $teams = Team::where('status', 1)->get();
 
-        return view('project.index', compact('data', 'categories', 'teams'));
+        return view('backend.project.index', compact('data', 'categories', 'teams'));
     }
 
     /**
@@ -36,7 +36,7 @@ class ProjectController extends Controller
         $technologies = Technology::where('status', 1)->get();
         $teams = Team::where('status', 1)->get();
 
-        return view('project.create', compact('categories', 'clients', 'technologies', 'teams'));
+        return view('backend.project.create', compact('categories', 'clients', 'technologies', 'teams'));
     }
 
     /**
@@ -89,7 +89,7 @@ class ProjectController extends Controller
         // Older projects only have technology_id, no project_technology rows
         $selectedTechnologies = $data->technologies()->pluck('technology.id')->all() ?: array_filter([$data->technology_id]);
 
-        return view('project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies'));
+        return view('backend.project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies'));
     }
 
     /**

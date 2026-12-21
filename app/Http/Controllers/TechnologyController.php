@@ -18,7 +18,7 @@ class TechnologyController extends Controller
     {
         $data = $technologySearch->search($request);
     
-        return view('technology.index', compact('data'));
+        return view('backend.technology.index', compact('data'));
     }
 
 
@@ -27,7 +27,7 @@ class TechnologyController extends Controller
      */
     public function create()
     {
-        return view('technology.create');
+        return view('backend.technology.create');
     }
 
     /**
@@ -58,7 +58,7 @@ class TechnologyController extends Controller
     public function edit(string $id)
     {  
         $technology = Technology::findOrFail($id);
-        return view('technology.edit', compact('technology'));
+        return view('backend.technology.edit', compact('technology'));
     }
 
     /**

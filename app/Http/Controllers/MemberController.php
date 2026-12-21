@@ -17,7 +17,7 @@ class MemberController extends Controller
     {
         $data = $memberSearch->search($request);
 
-        return view('member.index', compact('data'));
+        return view('backend.member.index', compact('data'));
     }
 
     /**
@@ -26,7 +26,7 @@ class MemberController extends Controller
     public function create()
     {
         $teams=Team::where('status',1)->get();
-        return view('member.create',compact('teams'));
+        return view('backend.member.create',compact('teams'));
     }
 
     /**
@@ -61,7 +61,7 @@ class MemberController extends Controller
         $data = Member::findOrFail($id);
         $teams = Team::all();
 
-        return view('member.edit', compact('data', 'teams'));
+        return view('backend.member.edit', compact('data', 'teams'));
     }
 
     /**

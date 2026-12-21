@@ -18,7 +18,7 @@ class TeamController extends Controller
     {
         $data = $teamSearch->search($request);
     
-        return view('team.index', compact('data'));
+        return view('backend.team.index', compact('data'));
     }
 
 
@@ -27,7 +27,7 @@ class TeamController extends Controller
      */
     public function create()
     {
-        return view('team.create');
+        return view('backend.team.create');
     }
 
     /**
@@ -57,7 +57,7 @@ class TeamController extends Controller
     public function edit(string $id)
     {  
         $team = Team::findOrFail($id);
-        return view('team.edit', compact('team'));
+        return view('backend.team.edit', compact('team'));
     }
 
     /**
