@@ -130,7 +130,7 @@
                                         <td>{{ $data->firstItem() + $loop->index }}</td>
                                         <td>{{ $item->project_code }}</td>
                                         <td>
-                                            <a href="{{ route('project.edit', $item->id) }}"
+                                            <a href="{{ route('project.view', $item->id) }}"
                                                style="color: #21A1FC; text-decoration: underline;">
                                                 {{ $item->name }}
                                             </a>

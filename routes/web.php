@@ -5,6 +5,8 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectLinkController;
+use App\Http\Controllers\ProjectRemarkController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TechnologyController;
 use App\Http\Helper\CommonHelper;
@@ -49,6 +51,17 @@ Route::get('project/create', [ProjectController::class, 'create'])->name('projec
 Route::post('project/store', [ProjectController::class, 'store'])->name('project.store');
 Route::get('project/edit/{id}', [ProjectController::class, 'edit'])->name('project.edit');
 Route::put('project/update/{id}', [ProjectController::class, 'update'])->name('project.update');
+Route::get('project/view/{id}', [ProjectController::class, 'show'])->name('project.view');
+
+Route::get('project/remark/create/{projectId}', [ProjectRemarkController::class, 'create'])->name('project.remark.create');
+Route::post('project/remark/store/{projectId}', [ProjectRemarkController::class, 'store'])->name('project.remark.store');
+Route::get('project/remark/edit/{id}', [ProjectRemarkController::class, 'edit'])->name('project.remark.edit');
+Route::put('project/remark/update/{id}', [ProjectRemarkController::class, 'update'])->name('project.remark.update');
+
+Route::get('project/link/create/{projectId}', [ProjectLinkController::class, 'create'])->name('project.link.create');
+Route::post('project/link/store/{projectId}', [ProjectLinkController::class, 'store'])->name('project.link.store');
+Route::get('project/link/edit/{id}', [ProjectLinkController::class, 'edit'])->name('project.link.edit');
+Route::put('project/link/update/{id}', [ProjectLinkController::class, 'update'])->name('project.link.update');
 
 // Serve uploaded files from DATA_PATH (e.g. C:/myprojectData): /data/project/5/logo.jpg
 Route::get('data/{path}', function (string $path) {

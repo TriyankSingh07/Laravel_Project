@@ -5,10 +5,13 @@ namespace App\Http\Controllers;
 use App\Http\Helper\CommonHelper;
 use App\Http\Requests\ProjectRequest;
 use App\Models\Client;
+use App\Models\Member;
 use App\Models\Transaction;
 use App\Models\Project;
 use App\Models\Team;
 use App\Models\Technology;
+use App\Search\ProjectLinkSearch;
+use App\Search\ProjectRemarkSearch;
 use App\Search\ProjectSearch;
 use Illuminate\Http\Request;
 
@@ -72,9 +75,16 @@ class ProjectController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Request $request, ProjectRemarkSearch $remarkSearch, ProjectLinkSearch $linkSearch, string $id)
     {
-        //
+        $data = Project::with('client', 'category', 'team', 'teams')->findOrFail($id);
+        // Older projects only have team_id, no project_team rows
+        $teams = $data->teams->isNotEmpty() ? $data->teams : collect([$data->team])->filter();
+        $members = Member::with('team')->whereIn('team_id', $teams->pluck('id'))->orderBy('name')->get();
+        $remarks = $remarkSearch->search($request, $data->id);
+        $links = $linkSearch->search($request, $data->id);
+
+        return view('backend.project.view', compact('data', 'teams', 'members', 'remarks', 'links'));
     }
 
     /**
@@ -87,9 +97,7 @@ class ProjectController extends Controller
         $clients = Client::all();
         $technologies = Technology::all();
         $teams = Team::all();
-        // Older projects only have technology_id, no project_technology rows
         $selectedTechnologies = $data->technologies()->pluck('technology.id')->all() ?: array_filter([$data->technology_id]);
-        // Older projects only have team_id, no project_team rows
         $selectedTeams = $data->teams()->pluck('team.id')->all() ?: array_filter([$data->team_id]);
 
         return view('backend.project.edit', compact('data', 'categories', 'clients', 'technologies', 'teams', 'selectedTechnologies', 'selectedTeams'));
